@@ -1,3 +1,10 @@
+# 1.3.3 (2026-12-02)
+
+### Bug Fixes
+
+* The inline form shows the edits another interface of the parent form sets on its value (`setFieldValue`), and keeps them on the next edit.
+* A discard on an unsaved related item clears the inline form's edits.
+
 # 1.3.2 (2026-11-23)
 
 ### Security
