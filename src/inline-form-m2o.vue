@@ -114,9 +114,15 @@ watch(
 
 // watch for edits set by another interface of the parent form (setFieldValue): show them in the
 // inline form. The edits emitted above come back as the same value: no loop.
+// a discard on an unsaved related item sets the value back to null: clear the edits.
 watch(
 	() => props.value,
 	(value) => {
+		if (value == null) {
+			internalEdits.value = {};
+			return;
+		}
+
 		if (!isPlainObject(value) || isEqual(value, internalEdits.value)) return;
 
 		internalEdits.value = cloneDeep(value as Record<string, any>);
