@@ -1,3 +1,9 @@
+# 1.3.4 (2026-12-03)
+
+### Bug Fixes
+
+* "Discard Changes" on a new item no longer shows the "Unsaved Changes" dialog again and again when the field's `createRelatedItem` is `always`: the edits the parent form clears are no longer emitted back to it.
+
 # 1.3.3 (2026-12-02)
 
 ### Bug Fixes

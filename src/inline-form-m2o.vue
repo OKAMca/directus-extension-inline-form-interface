@@ -94,9 +94,17 @@ const fields = computed(() =>
 		: fieldsWithPermissions.value,
 );
 
+// true while the edits are cleared because the parent form cleared the value: nothing to emit
+let isClearedByParent = false;
+
 watch(
 	internalEdits,
 	() => {
+		if (isClearedByParent) {
+			isClearedByParent = false;
+			return;
+		}
+
 		if (!relationInfo.value) return;
 
 		if (!isEmpty(internalEdits.value) || (isNew.value && props.createRelatedItem === 'always')) {
@@ -119,6 +127,11 @@ watch(
 	() => props.value,
 	(value) => {
 		if (value == null) {
+			if (isEmpty(internalEdits.value)) return;
+
+			// the parent cleared the value: echoing {} back would mark it edited again
+			// (createRelatedItem 'always'), and its "Discard Changes" would never leave
+			isClearedByParent = true;
 			internalEdits.value = {};
 			return;
 		}
