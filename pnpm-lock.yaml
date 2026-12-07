@@ -7,12 +7,14 @@ settings:
 overrides:
   '@unhead/vue': 2.1.17
   axios: 1.21.0
+  cross-spawn@^7: 7.1.1
   deepmerge: npm:@shivammathur/deepmerge@4.3.2
   joi: 18.3.1
   js-yaml: 4.3.2
-  minimatch@>=7: '>=11.0.1 <12'
+  minimatch@>=7: '>=11.0.10 <12'
   nanoid@5: 5.1.16
-  vite: 8.3.5
+  terser@^5: 5.51.3
+  vite: 8.3.7
   vue: ^3.5.45
   zod: 4.6.7
 
@@ -99,8 +101,8 @@ devDependencies:
     specifier: ^3.5.45
     version: 3.5.45(typescript@5.9.3)
   vue-i18n:
-    specifier: ^11.4.14
-    version: 11.4.18(vue@3.5.45)
+    specifier: 11.4.22
+    version: 11.4.22(vue@3.5.45)
 
 packages:
 
@@ -415,7 +417,7 @@ packages:
       '@rollup/plugin-replace': 6.0.3(rollup@4.59.0)
       '@rollup/plugin-terser': 1.0.0(rollup@4.59.0)
       '@rollup/plugin-virtual': 3.0.2(rollup@4.59.0)
-      '@vitejs/plugin-vue': 6.0.1(vite@8.3.5)(vue@3.5.45)
+      '@vitejs/plugin-vue': 6.0.1(vite@8.3.7)(vue@3.5.45)
       chalk: 5.6.2
       commander: 14.0.2
       esbuild: 0.26.0
@@ -427,7 +429,7 @@ packages:
       rollup-plugin-esbuild: 6.2.1(esbuild@0.26.0)(rollup@4.59.0)
       rollup-plugin-styler: 2.0.0(rollup@4.59.0)(typescript@5.9.3)
       semver: 7.7.3
-      vite: 8.3.5(esbuild@0.26.0)(sass@1.108.2)
+      vite: 8.3.7(esbuild@0.26.0)(sass@1.108.2)
       vue: 3.5.45(typescript@5.9.3)
     transitivePeerDependencies:
       - '@types/node'
@@ -1238,33 +1240,33 @@ packages:
         optional: true
     dev: true
 
-  /@intlify/core-base@11.4.18:
-    resolution: {integrity: sha512-uryU7clROKIJsCLM8I8J6GA4pw9EVI5BCptnFQslpUXGPj/dCrlrixOaV/6gL1jLXZe3Hl8YY3yNi24bgfhvBw==}
+  /@intlify/core-base@11.4.22:
+    resolution: {integrity: sha512-qEdP+gpuppvC2oKjVr8yZso1E7CuIvArQViule5b6n27ZAQb1QJ7LdiWI7mosMBxNCIobJXw6KBgQWvX7CmHVg==}
     engines: {node: '>= 22'}
     dependencies:
-      '@intlify/devtools-types': 11.4.18
-      '@intlify/message-compiler': 11.4.18
-      '@intlify/shared': 11.4.18
+      '@intlify/devtools-types': 11.4.22
+      '@intlify/message-compiler': 11.4.22
+      '@intlify/shared': 11.4.22
     dev: true
 
-  /@intlify/devtools-types@11.4.18:
-    resolution: {integrity: sha512-J7/PW4wSSijVzR8j578q2+/HICPbA09RhCIMZsLHEL8PlRkdXXVadhunrxLOre8cBe8dDK54922frpa0Z1UimA==}
+  /@intlify/devtools-types@11.4.22:
+    resolution: {integrity: sha512-zRzElvuCD+j8Sv+LQBf1X8Ve7G61gQUw4WwHDbrxoY1+3FrnRZ1kMgWKGDNyG/qMntwa31h+bQZ3sRTkCqrgMQ==}
     engines: {node: '>= 22'}
     dependencies:
-      '@intlify/core-base': 11.4.18
-      '@intlify/shared': 11.4.18
+      '@intlify/core-base': 11.4.22
+      '@intlify/shared': 11.4.22
     dev: true
 
-  /@intlify/message-compiler@11.4.18:
-    resolution: {integrity: sha512-9v2s0+mIuJaFOyWBfZBHrV/g9VLFH/4osx/zaQ52BgT6FQkjvTWHWyNriCMRqWs3PEuBKysmwTUwmNpg9iPjJw==}
+  /@intlify/message-compiler@11.4.22:
+    resolution: {integrity: sha512-X3ButMf+8TvO8kks3xA17tglGeiFLwA2S3TkxHxurRLpz8NpDlN2t9pjHdImKtmjruB6B9I+WgkDWz00zDYkTw==}
     engines: {node: '>= 22'}
     dependencies:
-      '@intlify/shared': 11.4.18
+      '@intlify/shared': 11.4.22
       source-map-js: 1.2.2
     dev: true
 
-  /@intlify/shared@11.4.18:
-    resolution: {integrity: sha512-8q7UR/eAFP0xOZndaClKYeh/lWkcIPOZkWsU85CMR9BYLjTeaENpAFWfFBvuUI8fFz0BDtZvR/fgbwiiQaqcDg==}
+  /@intlify/shared@11.4.22:
+    resolution: {integrity: sha512-RHAe7pwIYDt+AkQs9xQBdMLrux7+O4R8p3FKC47ewpEGhKqNzzJ2vkQ4gApAF/LMzj80nRUwIwQDn0uF/sgnqQ==}
     engines: {node: '>= 22'}
     dev: true
 
@@ -1865,7 +1867,7 @@ packages:
       rollup: 4.59.0
       serialize-javascript: 7.1.4
       smob: 1.6.2
-      terser: 5.51.2
+      terser: 5.51.3
     dev: true
 
   /@rollup/plugin-virtual@3.0.2(rollup@4.59.0):
@@ -2547,7 +2549,7 @@ packages:
       debug: 4.4.3
       globby: 11.1.0
       is-glob: 4.0.3
-      minimatch: 11.0.8
+      minimatch: 11.0.10
       semver: 7.8.6
       ts-api-utils: 1.4.3(typescript@5.9.3)
       typescript: 5.9.3
@@ -2593,15 +2595,15 @@ packages:
       vue: 3.5.45(typescript@5.9.3)
     dev: true
 
-  /@vitejs/plugin-vue@6.0.1(vite@8.3.5)(vue@3.5.45):
+  /@vitejs/plugin-vue@6.0.1(vite@8.3.7)(vue@3.5.45):
     resolution: {integrity: sha512-+MaE752hU0wfPFJEUAIxqw18+20euHHdxVtMvbFcOEpjEyfqXH/5DCoTHiVJ0J29EhTJdoTkjEv5YBKU9dnoTw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: 8.3.5
+      vite: 8.3.7
       vue: ^3.5.45
     dependencies:
       '@rolldown/pluginutils': 1.0.0-beta.29
-      vite: 8.3.5(esbuild@0.26.0)(sass@1.108.2)
+      vite: 8.3.7(esbuild@0.26.0)(sass@1.108.2)
       vue: 3.5.45(typescript@5.9.3)
     dev: true
 
@@ -3208,8 +3210,8 @@ packages:
       typescript: 5.9.3
     dev: true
 
-  /cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  /cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
     dependencies:
       path-key: 3.1.1
@@ -3673,7 +3675,7 @@ packages:
       '@ungap/structured-clone': 1.4.0
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       debug: 4.4.3
       doctrine: 3.0.0
       escape-string-regexp: 4.0.0
@@ -3755,7 +3757,7 @@ packages:
     resolution: {integrity: sha512-8uSpZZocAZRBAPIEINJj3Lo9HyGitllczc27Eh5YYojjMFMn8yHMDMaUHE2Jqfq05D/wucwI4JGURyXt1vchyg==}
     engines: {node: '>=10'}
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -3770,7 +3772,7 @@ packages:
     resolution: {integrity: sha512-VyhnebXciFV2DESc+p6B+y0LjSm0krU4OgJN44qFAhBY0TJ+1V61tYD2+wHusZ6F9n5K+vl8k0sTy7PEfV4qpg==}
     engines: {node: '>=16.17'}
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       get-stream: 8.0.1
       human-signals: 5.0.0
       is-stream: 3.0.0
@@ -3786,7 +3788,7 @@ packages:
     engines: {node: ^18.19.0 || >=20.5.0}
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -3804,7 +3806,7 @@ packages:
     engines: {node: ^18.19.0 || >=20.5.0}
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -4970,8 +4972,8 @@ packages:
     engines: {node: '>=18'}
     dev: true
 
-  /minimatch@11.0.8:
-    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
+  /minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -6498,8 +6500,8 @@ packages:
       unique-string: 3.0.0
     dev: true
 
-  /terser@5.51.2:
-    resolution: {integrity: sha512-bWnjSNscmuI+GJze6ZupnHP8G/cTcsJF+bXCeQknk2SHQsgbNJnLrqiH9jZ2W4STPVXH2mDKKRX3iwPhc9Cn/Q==}
+  /terser@5.51.3:
+    resolution: {integrity: sha512-j5jPZZ6Sz0Eg2unusKhdRzUhUlHXJ3Bw2AkIXyJ6AqajWwihUlZOdJS+KSnZzmtVk6mFGdm3hHg0+M2sgyEz5Q==}
     engines: {node: '>=10'}
     hasBin: true
     dependencies:
@@ -6715,8 +6717,8 @@ packages:
       spdx-expression-parse: 3.0.1
     dev: true
 
-  /vite@8.3.5(esbuild@0.26.0)(sass@1.108.2):
-    resolution: {integrity: sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==}
+  /vite@8.3.7(esbuild@0.26.0)(sass@1.108.2):
+    resolution: {integrity: sha512-oxh0dMxrayBr33ScJvvBJ2HBQ2jc1TBrXKR2NyL/MJ9WPuX19mN2DXWUmywKdyw5RFVQBo8hmtb2FMC0LHrnng==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -6729,7 +6731,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.16.0
+      terser: 5.51.3
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:
@@ -6802,15 +6804,15 @@ packages:
       - supports-color
     dev: true
 
-  /vue-i18n@11.4.18(vue@3.5.45):
-    resolution: {integrity: sha512-NMPOTrqSUVPJxSuiYi0uJ2q0bZovoGuQb13hY9lR+ywb/FOtJRoXqxPRcO/64CDed4tkk9lZ6hRPG7HBP1nxvg==}
+  /vue-i18n@11.4.22(vue@3.5.45):
+    resolution: {integrity: sha512-ATfJU6iSSKnUYXubiwH4oScLYIgM2N3KcoqaUD5v5EM2OANePbON7l7CqWsUQhPNHZvszrk9rItqebr8Vo5A5Q==}
     engines: {node: '>= 22'}
     peerDependencies:
       vue: ^3.5.45
     dependencies:
-      '@intlify/core-base': 11.4.18
-      '@intlify/devtools-types': 11.4.18
-      '@intlify/shared': 11.4.18
+      '@intlify/core-base': 11.4.22
+      '@intlify/devtools-types': 11.4.22
+      '@intlify/shared': 11.4.22
       '@vue/devtools-api': 6.6.4
       vue: 3.5.45(typescript@5.9.3)
     dev: true
