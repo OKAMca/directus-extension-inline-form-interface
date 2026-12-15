@@ -114,6 +114,10 @@ watch(
 				item[relationInfo.value.relatedPrimaryKeyField.field] = currentPrimaryKey.value;
 			}
 
+			// the edits shown from the parent value (editsFromParent): echoing them back changes
+			// nothing, and an unedited item would be marked edited
+			if (isEqual(item, props.value)) return;
+
 			emit('input', item);
 		}
 	},
@@ -121,7 +125,8 @@ watch(
 );
 
 // watch for edits set by another interface of the parent form (setFieldValue): show them in the
-// inline form. The edits emitted above come back as the same value: no loop.
+// inline form, also when they were set before it mounted (a drawer opened after the edit).
+// The edits emitted above come back as the same value: no loop.
 // a discard on an unsaved related item sets the value back to null: clear the edits.
 watch(
 	() => props.value,
@@ -140,6 +145,7 @@ watch(
 
 		internalEdits.value = cloneDeep(value as Record<string, any>);
 	},
+	{ immediate: true },
 );
 
 // watch for a discard (value will be changed back to it's initial key value)
@@ -192,9 +198,15 @@ function useItem() {
 			unexpectedError(err, notificationStore, t);
 		} finally {
 			loading.value = false;
-			internalEdits.value = {};
+			internalEdits.value = editsFromParent();
 		}
 	}
+}
+
+// the edits the parent form holds for the item: kept when the item is (re)loaded, so that
+// edits set before the form mounted are shown, and an edit made here does not drop them
+function editsFromParent(): Record<string, any> {
+	return isPlainObject(props.value) ? cloneDeep(props.value as Record<string, any>) : {};
 }
 </script>
 
