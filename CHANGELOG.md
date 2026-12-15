@@ -1,3 +1,9 @@
+# 1.3.5 (2026-12-15)
+
+### Bug Fixes
+
+* The inline form shows the edits the parent form set on its value before the form mounted (a drawer opened after Translate → Confirm), and keeps them when the item loads: editing another field no longer drops them. Opening the form no longer marks it edited.
+
 # 1.3.4 (2026-12-03)
 
 ### Bug Fixes
