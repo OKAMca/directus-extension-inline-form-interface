@@ -13,6 +13,7 @@ overrides:
   js-yaml: 4.3.2
   minimatch@>=7: '>=11.0.10 <12'
   nanoid@5: 5.1.16
+  semver@7.7.3: 7.8.6
   terser@^5: 5.51.3
   vite: 8.3.7
   vue: ^3.5.45
@@ -428,7 +429,7 @@ packages:
       rollup: 4.59.0
       rollup-plugin-esbuild: 6.2.1(esbuild@0.26.0)(rollup@4.59.0)
       rollup-plugin-styler: 2.0.0(rollup@4.59.0)(typescript@5.9.3)
-      semver: 7.7.3
+      semver: 7.8.6
       vite: 8.3.7(esbuild@0.26.0)(sass@1.108.2)
       vue: 3.5.45(typescript@5.9.3)
     transitivePeerDependencies:
@@ -6201,12 +6202,6 @@ packages:
   /semver-regex@4.0.5:
     resolution: {integrity: sha512-hunMQrEy1T6Jr2uEVjrAIqjwWcQTgOAcIM52C8MY1EZSD3DDNft04XzvYKPqjED65bNVVko0YI38nYeEHCX3yw==}
     engines: {node: '>=12'}
-    dev: true
-
-  /semver@7.7.3:
-    resolution: {integrity: sha512-SdsKMrI9TdgjdweUSR9MweHA4EJ8YxHn8DFaDisvhVlUOe4BF1tLD7GAj0lIqWVl+dPb/rExr0Btby5loQm20Q==}
-    engines: {node: '>=10'}
-    hasBin: true
     dev: true
 
   /semver@7.8.6:
